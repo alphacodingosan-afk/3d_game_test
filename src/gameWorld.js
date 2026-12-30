@@ -60,7 +60,7 @@ export class VillageGame {
 
     this._loader = new GLTFLoader();
     const draco = new DRACOLoader();
-    draco.setDecoderPath('/draco/');
+    draco.setDecoderPath('./draco/');
     this._loader.setDRACOLoader(draco);
 
     this._templates = {};
@@ -131,6 +131,8 @@ export class VillageGame {
         name: '아키라',
         role: '마을 수호 기사',
         color: '#38bdf8',
+        radius: 0.48,
+        height: 1.9,
         root: akiraRoot,
         position: akiraRoot.position,
         baseYaw: 0.55,
@@ -231,6 +233,8 @@ export class VillageGame {
           name: def.name,
           role: def.role,
           color: def.color,
+          radius: 0.44,
+          height: 1.75,
           root: g,
           position: g.position,
           baseYaw: def.yaw,
@@ -310,6 +314,8 @@ export class VillageGame {
 
       this.animals.push({
         ...def,
+        radius: def.kind === 'dog' ? 0.44 : 0.34,
+        height: def.kind === 'dog' ? 0.78 : 0.55,
         root: g,
         position: g.position,
         yaw: Math.random() * Math.PI * 2,
@@ -612,7 +618,7 @@ export class VillageGame {
       const targetYaw =
         dist < 6.0
           ? Math.atan2(playerPos.x - npc.position.x, playerPos.z - npc.position.z) +
-            (npc.isAkira ? 0 : Math.PI) // Villager GLB faces -Z, Akira faces +Z
+          (npc.isAkira ? 0 : Math.PI) // Villager GLB faces -Z, Akira faces +Z
           : npc.baseYaw + (npc.isAkira ? 0 : Math.PI);
 
       npc.root.rotation.y += shortestAngle(npc.root.rotation.y, targetYaw) * Math.min(1, safeDt * 5);
@@ -643,13 +649,13 @@ export class VillageGame {
       let moveSpd = 0;
       if (ani.following) {
         const followDist = Math.hypot(playerPos.x - ani.position.x, playerPos.z - ani.position.z);
-        if (followDist > 2.3) {
+        if (followDist > 2.4) {
           ani.target.set(playerPos.x, playerPos.y, playerPos.z);
           moveSpd = followDist > 6.5 ? 6.8 : ani.speed * 1.25;
         }
-        // Teleport gently if Pippa climbed far away
+        // Teleport gently beside Pippa (never on top of her!) if she climbed far away
         if (followDist > 24) {
-          ani.position.set(playerPos.x + 1.4, playerPos.y, playerPos.z + 1.4);
+          ani.position.set(playerPos.x + 1.8, playerPos.y, playerPos.z + 1.8);
         }
       } else {
         const toTarget = Math.hypot(ani.target.x - ani.position.x, ani.target.z - ani.position.z);
@@ -676,7 +682,7 @@ export class VillageGame {
 
         ani.position.x = nx;
         ani.position.z = nz;
-        this.world.resolveHorizontalCollision(ani.position, 0.35);
+        this.world.resolveHorizontalCollision(ani.position, ani.radius);
 
         const g = this.world.sampleGround(ani.position.x, ani.position.z, ani.position.y + 1.2);
         if (g) ani.position.y = g.y;
@@ -689,6 +695,54 @@ export class VillageGame {
         // Look up curiously at Pippa when idle nearby
         const lookYaw = Math.atan2(playerPos.x - ani.position.x, playerPos.z - ani.position.z) + Math.PI;
         ani.yaw += shortestAngle(ani.yaw, lookYaw) * Math.min(1, safeDt * 5);
+      }
+
+      // Prevent animals from overlapping NPCs or other animals
+      for (const npc of this.npcs) {
+        if (Math.abs(ani.position.y - npc.position.y) > 1.2) continue;
+        const dx = ani.position.x - npc.position.x;
+        const dz = ani.position.z - npc.position.z;
+        const d = Math.hypot(dx, dz);
+        const minD = ani.radius + npc.radius + 0.08;
+        if (d < minD) {
+          const ux = d > 1e-4 ? dx / d : 1;
+          const uz = d > 1e-4 ? dz / d : 0;
+          ani.position.x = npc.position.x + ux * minD;
+          ani.position.z = npc.position.z + uz * minD;
+        }
+      }
+      for (const other of this.animals) {
+        if (other === ani || Math.abs(ani.position.y - other.position.y) > 0.9) continue;
+        const dx = ani.position.x - other.position.x;
+        const dz = ani.position.z - other.position.z;
+        const d = Math.hypot(dx, dz);
+        const minD = ani.radius + other.radius + 0.06;
+        if (d < minD) {
+          const ux = d > 1e-4 ? dx / d : 1;
+          const uz = d > 1e-4 ? dz / d : 0;
+          const push = (minD - d) * 0.5;
+          ani.position.x += ux * push;
+          ani.position.z += uz * push;
+          other.position.x -= ux * push;
+          other.position.z -= uz * push;
+        }
+      }
+
+      // Keep animal separated from Pippa (gently scoot animal aside if too close!)
+      if (Math.abs(ani.position.y - playerPos.y) < 1.1) {
+        const dx = ani.position.x - playerPos.x;
+        const dz = ani.position.z - playerPos.z;
+        const d = Math.hypot(dx, dz);
+        const minD = ani.radius + 0.44 + 0.10;
+        if (d < minD) {
+          const ux = d > 1e-4 ? dx / d : 1;
+          const uz = d > 1e-4 ? dz / d : 0;
+          ani.position.x = playerPos.x + ux * minD;
+          ani.position.z = playerPos.z + uz * minD;
+          this.world.resolveHorizontalCollision(ani.position, ani.radius);
+          const g = this.world.sampleGround(ani.position.x, ani.position.z, ani.position.y + 1.0);
+          if (g) ani.position.y = g.y;
+        }
       }
 
       ani.root.rotation.y = ani.yaw;
@@ -744,6 +798,47 @@ export class VillageGame {
     // Expire dialogue toast cleanly
     if (this.activeDialogue && performance.now() > this.activeDialogue.until) {
       this.activeDialogue = null;
+    }
+  }
+
+  /**
+   * Solid cylinder separation between Pippa, all NPCs, and all Animals so characters never overlap!
+   */
+  resolvePlayerEntityCollision(playerPos, playerRadius = 0.44) {
+    // 1. Solid NPC cylinder collision (Pippa slides smoothly around standing NPCs)
+    for (let i = 0; i < this.npcs.length; i++) {
+      const npc = this.npcs[i];
+      if (playerPos.y > npc.position.y + npc.height || playerPos.y + 1.7 < npc.position.y) continue;
+      const dx = playerPos.x - npc.position.x;
+      const dz = playerPos.z - npc.position.z;
+      const d = Math.hypot(dx, dz);
+      const minD = playerRadius + npc.radius + 0.04;
+      if (d < minD) {
+        const ux = d > 1e-4 ? dx / d : 1;
+        const uz = d > 1e-4 ? dz / d : 0;
+        playerPos.x = npc.position.x + ux * minD;
+        playerPos.z = npc.position.z + uz * minD;
+      }
+    }
+
+    // 2. Mutual Player <-> Animal separation (animal gently yields 65%, player 35% so neither clips or gets corner-trapped!)
+    for (let i = 0; i < this.animals.length; i++) {
+      const ani = this.animals[i];
+      if (playerPos.y > ani.position.y + ani.height + 0.1 || playerPos.y + 1.6 < ani.position.y) continue;
+      const dx = playerPos.x - ani.position.x;
+      const dz = playerPos.z - ani.position.z;
+      const d = Math.hypot(dx, dz);
+      const minD = playerRadius + ani.radius + 0.08;
+      if (d < minD) {
+        const ux = d > 1e-4 ? dx / d : 1;
+        const uz = d > 1e-4 ? dz / d : 0;
+        const overlap = minD - d;
+        playerPos.x += ux * overlap * 0.35;
+        playerPos.z += uz * overlap * 0.35;
+        ani.position.x -= ux * overlap * 0.65;
+        ani.position.z -= uz * overlap * 0.65;
+        this.world.resolveHorizontalCollision(ani.position, ani.radius);
+      }
     }
   }
 }

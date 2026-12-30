@@ -269,8 +269,11 @@ export class PlayerController {
     this.position.x += this.velocity.x * safeDt;
     this.position.z += this.velocity.z * safeDt;
 
-    // World boundary + building wall sliding
+    // World boundary + NPC/animal separation + building wall sliding
     this.world.clampToWorldBounds(this.position);
+    if (this.villageGame) {
+      this.villageGame.resolvePlayerEntityCollision(this.position, PLAYER_RADIUS);
+    }
     this.world.resolveHorizontalCollision(this.position, PLAYER_RADIUS);
 
     // Integrate vertical movement & sample ground beneath
