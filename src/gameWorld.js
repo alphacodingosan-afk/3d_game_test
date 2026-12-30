@@ -324,6 +324,11 @@ export class VillageGame {
         following: false,
         happyTimer: 0,
         walkPhase: Math.random() * Math.PI * 2,
+        curSpeed: 0,
+        avoidSign: Math.random() > 0.5 ? 1 : -1,
+        avoidLockTimer: 0,
+        stuckTimer: 0,
+        lastCheckPos: def.home.clone(),
         bodyPivot: inst.getObjectByName('BodyPivot'),
         headPivot: inst.getObjectByName('HeadPivot'),
         tailPivot: inst.getObjectByName('TailPivot'),
@@ -645,54 +650,152 @@ export class VillageGame {
         bestItem = { type: 'animal', entity: ani, prompt: `[F] ${ani.name} ${actionVerb}` };
       }
 
-      // Determine movement target (follow Pippa or roam freely around home zone)
-      let moveSpd = 0;
+      // Determine movement target (follow Pippa or pick valid open-ground roam waypoint)
+      let desiredSpd = 0;
       if (ani.following) {
         const followDist = Math.hypot(playerPos.x - ani.position.x, playerPos.z - ani.position.z);
         if (followDist > 2.4) {
           ani.target.set(playerPos.x, playerPos.y, playerPos.z);
-          moveSpd = followDist > 6.5 ? 6.8 : ani.speed * 1.25;
+          desiredSpd = followDist > 6.5 ? 6.6 : ani.speed * 1.25;
         }
-        // Teleport gently beside Pippa (never on top of her!) if she climbed far away
+        // Teleport gently beside Pippa (never inside fountain or walls!) if far away
         if (followDist > 24) {
-          ani.position.set(playerPos.x + 1.8, playerPos.y, playerPos.z + 1.8);
+          const sx = playerPos.x + 1.8;
+          const sz = playerPos.z + 1.8;
+          if (this.world.isPointClear(sx, playerPos.y, sz, 0.5)) {
+            ani.position.set(sx, playerPos.y, sz);
+          } else {
+            ani.position.set(playerPos.x - 1.6, playerPos.y, playerPos.z - 1.6);
+          }
+          ani.stuckTimer = 0;
         }
       } else {
         const toTarget = Math.hypot(ani.target.x - ani.position.x, ani.target.z - ani.position.z);
-        if (toTarget < 0.45) {
+        if (toTarget < 0.65) {
           ani.waitTimer -= safeDt;
           if (ani.waitTimer <= 0) {
-            const a = Math.random() * Math.PI * 2;
-            const r = 1.2 + Math.random() * ani.roamRadius;
-            ani.target.set(ani.home.x + Math.cos(a) * r, ani.home.y, ani.home.z + Math.sin(a) * r);
-            ani.waitTimer = 1.8 + Math.random() * 3.0;
+            // Try up to 12 candidate spots and pick only an unobstructed open spot!
+            for (let tries = 0; tries < 12; tries++) {
+              const a = Math.random() * Math.PI * 2;
+              const r = 1.8 + Math.random() * ani.roamRadius;
+              const cx = ani.home.x + Math.cos(a) * r;
+              const cz = ani.home.z + Math.sin(a) * r;
+              if (this.world.isPointClear(cx, ani.home.y, cz, 0.85)) {
+                ani.target.set(cx, ani.home.y, cz);
+                break;
+              }
+            }
+            ani.waitTimer = 2.0 + Math.random() * 3.2;
+            ani.stuckTimer = 0;
           }
         } else {
-          moveSpd = ani.speed;
+          desiredSpd = ani.speed;
         }
       }
 
-      if (moveSpd > 0) {
-        const dx = ani.target.x - ani.position.x;
-        const dz = ani.target.z - ani.position.z;
-        const len = Math.hypot(dx, dz) || 1;
-        const step = Math.min(len, moveSpd * safeDt);
-        const nx = ani.position.x + (dx / len) * step;
-        const nz = ani.position.z + (dz / len) * step;
+      // Smooth speed acceleration/deceleration
+      ani.curSpeed += (desiredSpd - ani.curSpeed) * Math.min(1, safeDt * 7.5);
+      if (ani.avoidLockTimer > 0) ani.avoidLockTimer = Math.max(0, ani.avoidLockTimer - safeDt);
 
-        ani.position.x = nx;
-        ani.position.z = nz;
+      const moveSpd = ani.curSpeed;
+      if (moveSpd > 0.12) {
+        const rawDx = ani.target.x - ani.position.x;
+        const rawDz = ani.target.z - ani.position.z;
+        const rawLen = Math.hypot(rawDx, rawDz) || 1;
+        let dirX = rawDx / rawLen;
+        let dirZ = rawDz / rawLen;
+
+        // Smart 5-whisker obstacle avoidance: gracefully curve around the fountain, stalls, walls & benches!
+        const lookDist = Math.min(2.1, Math.max(1.25, rawLen));
+        const blockedCenter = this.world.hasObstacleAhead(ani.position, dirX, dirZ, lookDist, ani.radius);
+
+        if (blockedCenter || ani.avoidLockTimer > 0) {
+          const baseAng = Math.atan2(dirZ, dirX);
+          const s = ani.avoidSign;
+          // Test candidate steering angles prioritizing committed detour side so animal never jitters!
+          const offsets = [
+            s * 0.55,
+            s * 1.05,
+            s * 1.55,
+            -s * 0.55,
+            -s * 1.05,
+            -s * 1.55,
+            s * 2.2,
+          ];
+          let chosenAng = null;
+          for (let oi = 0; oi < offsets.length; oi++) {
+            const ang = baseAng + offsets[oi];
+            const tx = Math.cos(ang);
+            const tz = Math.sin(ang);
+            if (!this.world.hasObstacleAhead(ani.position, tx, tz, 1.45, ani.radius)) {
+              chosenAng = ang;
+              if (blockedCenter) {
+                ani.avoidSign = offsets[oi] >= 0 ? 1 : -1;
+                ani.avoidLockTimer = 0.45;
+              }
+              break;
+            }
+          }
+          if (chosenAng !== null) {
+            dirX = Math.cos(chosenAng);
+            dirZ = Math.sin(chosenAng);
+          } else {
+            // Completely boxed in: turn around & re-pick waypoint cleanly
+            dirX = -dirX;
+            dirZ = -dirZ;
+            if (!ani.following) {
+              ani.target.copy(ani.position);
+              ani.waitTimer = 0.6;
+            }
+          }
+        }
+
+        const step = Math.min(rawLen, moveSpd * safeDt);
+        ani.position.x += dirX * step;
+        ani.position.z += dirZ * step;
         this.world.resolveHorizontalCollision(ani.position, ani.radius);
+
+        // Hard safety keep-out around the Central Fountain so animal never climbs/clips the basin steps
+        if (ani.position.y < 1.8) {
+          const fx = ani.position.x - 0;
+          const fz = ani.position.z - 2;
+          const fd = Math.hypot(fx, fz);
+          if (fd < 4.15) {
+            const ux = fd > 1e-4 ? fx / fd : 1;
+            const uz = fd > 1e-4 ? fz / fd : 0;
+            ani.position.x = ux * 4.15;
+            ani.position.z = 2 + uz * 4.15;
+          }
+        }
 
         const g = this.world.sampleGround(ani.position.x, ani.position.z, ani.position.y + 1.2);
         if (g) ani.position.y = g.y;
 
-        // Animal GLB faces -Z in Three.js, so forward yaw is atan2(dx, dz) + PI
-        const desiredYaw = Math.atan2(dx, dz) + Math.PI;
-        ani.yaw += shortestAngle(ani.yaw, desiredYaw) * Math.min(1, safeDt * 9);
+        // Smooth heading turn along actual steered direction (animal GLB faces -Z -> +PI)
+        const desiredYaw = Math.atan2(dirX, dirZ) + Math.PI;
+        ani.yaw += shortestAngle(ani.yaw, desiredYaw) * Math.min(1, safeDt * 8.5);
         ani.walkPhase += safeDt * (moveSpd * 3.4);
+
+        // Stuck detection: if progress over 0.45s is tiny, abandon blocked waypoint or flip detour direction
+        ani.stuckTimer += safeDt;
+        if (ani.stuckTimer > 0.45) {
+          const moved = Math.hypot(
+            ani.position.x - ani.lastCheckPos.x,
+            ani.position.z - ani.lastCheckPos.z
+          );
+          ani.lastCheckPos.copy(ani.position);
+          ani.stuckTimer = 0;
+          if (moved < 0.22) {
+            ani.avoidSign *= -1;
+            ani.avoidLockTimer = 0.7;
+            if (!ani.following) {
+              ani.target.copy(ani.position);
+              ani.waitTimer = 0.4;
+            }
+          }
+        }
       } else if (distToPlayer < 4.5) {
-        // Look up curiously at Pippa when idle nearby
+        // Look up curiously at Pippa when resting nearby
         const lookYaw = Math.atan2(playerPos.x - ani.position.x, playerPos.z - ani.position.z) + Math.PI;
         ani.yaw += shortestAngle(ani.yaw, lookYaw) * Math.min(1, safeDt * 5);
       }

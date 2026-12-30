@@ -437,6 +437,83 @@ export class World {
     return safePos;
   }
 
+  /**
+   * Fast look-ahead obstacle check for smart Animal/NPC steering (checks walls, fountain & solidBoxes).
+   */
+  hasObstacleAhead(pos, dirX, dirZ, lookDist = 1.6, clearance = 0.4) {
+    // 1. Check solid furniture / stair side boxes along probe midpoint & tip
+    const checkBottom = pos.y + 0.15;
+    const checkTop = pos.y + 1.0;
+    for (const frac of [0.5, 1.0]) {
+      const px = pos.x + dirX * lookDist * frac;
+      const pz = pos.z + dirZ * lookDist * frac;
+      // Keep animals comfortably outside the Central Fountain's stepped plinth (0, 2, r=4.15m)
+      if (pos.y < 1.8 && Math.hypot(px - 0, pz - 2) < 4.15) {
+        return true;
+      }
+      for (let i = 0; i < this.solidBoxes.length; i++) {
+        const b = this.solidBoxes[i];
+        if (checkTop <= b.min.y || checkBottom >= b.max.y) continue;
+        if (
+          px >= b.min.x - clearance &&
+          px <= b.max.x + clearance &&
+          pz >= b.min.z - clearance &&
+          pz <= b.max.z + clearance
+        ) {
+          return true;
+        }
+      }
+    }
+
+    // 2. BVH raycast against nearby walls/stalls/fountain/trees
+    const midX = pos.x + dirX * lookDist * 0.5;
+    const midZ = pos.z + dirZ * lookDist * 0.5;
+    const nearby = this.wallGrid.query(midX, midZ, lookDist * 0.6 + 1.2);
+    if (nearby.length === 0) return false;
+
+    this._tmpOrigin.set(pos.x, pos.y + 0.45, pos.z);
+    this._tmpDir.set(dirX, 0, dirZ);
+    this._camRaycaster.set(this._tmpOrigin, this._tmpDir);
+    this._camRaycaster.near = 0.05;
+    this._camRaycaster.far = lookDist;
+    return this._camRaycaster.intersectObjects(nearby, false).length > 0;
+  }
+
+  /**
+   * Returns true if a candidate roam waypoint (x, y, z) is clear of the fountain, buildings & solid furniture.
+   */
+  isPointClear(x, y, z, clearance = 0.75) {
+    if (x < this.worldBounds.minX + 4 || x > this.worldBounds.maxX - 4) return false;
+    if (z < this.worldBounds.minZ + 4 || z > this.worldBounds.maxZ - 4) return false;
+    // Avoid Central Fountain basin & steps
+    if (y < 1.8 && Math.hypot(x - 0, z - 2) < 4.55) return false;
+
+    for (let i = 0; i < this.buildingEntries.length; i++) {
+      const b = this.buildingEntries[i];
+      if (
+        x >= b.minX - clearance &&
+        x <= b.maxX + clearance &&
+        z >= b.minZ - clearance &&
+        z <= b.maxZ + clearance
+      ) {
+        return false;
+      }
+    }
+    for (let i = 0; i < this.solidBoxes.length; i++) {
+      const b = this.solidBoxes[i];
+      if (y + 0.9 <= b.min.y || y + 0.1 >= b.max.y) continue;
+      if (
+        x >= b.min.x - clearance &&
+        x <= b.max.x + clearance &&
+        z >= b.min.z - clearance &&
+        z <= b.max.z + clearance
+      ) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   clampToWorldBounds(position) {
     position.x = THREE.MathUtils.clamp(position.x, this.worldBounds.minX, this.worldBounds.maxX);
     position.z = THREE.MathUtils.clamp(position.z, this.worldBounds.minZ, this.worldBounds.maxZ);
