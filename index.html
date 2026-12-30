@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pippa's Map Explorer</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay">
+      <div class="loading-card">
+        <div class="loading-badge">3D EXPLORATION</div>
+        <h1>Pippa's World</h1>
+        <p id="loading-status">맵과 캐릭터 데이터를 불러오는 중...</p>
+        <div class="progress-track">
+          <div id="loading-bar" class="progress-fill"></div>
+        </div>
+        <div id="loading-percent" class="loading-percent">0%</div>
+      </div>
+    </div>
+
+    <!-- Top-Left Location & Exploration HUD -->
+    <div id="hud-top-left" class="hud-panel hidden">
+      <div class="hud-header">
+        <span class="status-dot"></span>
+        <span class="hud-title">Pippa Kilpatrick</span>
+        <span id="move-mode-badge" class="mode-badge">RUN</span>
+      </div>
+      <div class="hud-location">
+        <span class="loc-label">근처 지점</span>
+        <span id="nearest-landmark">탐험 시작 지점</span>
+      </div>
+      <div class="hud-coords">
+        <span id="coords-text">X: 0 · Y: 0 · Z: 0</span>
+        <span id="pack-status" class="pack-status">동작 팩 로딩 중...</span>
+      </div>
+      <div class="quest-box">
+        <div class="quest-header">
+          <span class="quest-title">✨ 축제 황금 등불 찾기</span>
+          <span id="quest-lantern-count" class="quest-count">0 / 10</span>
+        </div>
+        <div class="quest-bar-track">
+          <div id="quest-bar-fill" class="quest-bar-fill"></div>
+        </div>
+        <div class="quest-substats">
+          <span id="quest-animals">🐾 동물 친구 0/4</span>
+          <span id="quest-npcs">💬 주민 0/5</span>
+          <button id="quest-reset-btn" class="quest-reset-btn hidden">다시 도전</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top-Right Minimap -->
+    <div id="hud-minimap" class="hud-panel minimap-panel hidden">
+      <canvas id="minimap-canvas" width="180" height="180"></canvas>
+      <div class="minimap-footer">
+        <span>N ↑</span>
+        <span id="minimap-scale">전체 맵 탐험</span>
+      </div>
+    </div>
+
+    <!-- Interaction Prompt Pill (F key) -->
+    <div id="interact-prompt" class="interact-prompt hidden">
+      <span id="interact-prompt-text">[F] 대화하기</span>
+    </div>
+
+    <!-- NPC / Animal / Quest Dialogue Banner -->
+    <div id="dialogue-box" class="dialogue-box hidden">
+      <div class="dialogue-header">
+        <span id="dialogue-speaker" class="dialogue-speaker">아키라</span>
+        <span id="dialogue-role" class="dialogue-role">마을 수호 기사</span>
+      </div>
+      <p id="dialogue-text" class="dialogue-text"></p>
+    </div>
+
+    <!-- Bottom-Center Random Action Toast -->
+    <div id="action-toast" class="action-toast hidden">
+      <div class="toast-top">
+        <span id="toast-category" class="toast-category">EMOTE</span>
+        <span class="toast-hint">E: 다른 동작 · WASD/Space: 취소</span>
+      </div>
+      <div class="toast-title-row">
+        <span id="toast-name-ko" class="toast-name-ko">손 흔들기</span>
+        <span id="toast-name-en" class="toast-name-en">Waving</span>
+      </div>
+      <div class="toast-progress-track">
+        <div id="toast-progress-fill" class="toast-progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Bottom-Left Controls Legend -->
+    <div id="hud-controls" class="hud-panel controls-panel hidden">
+      <div class="control-item"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>이동</span></div>
+      <div class="control-item"><kbd>Shift</kbd><span>질주</span></div>
+      <div class="control-item"><kbd>C</kbd><span>걷기/달리기 전환</span></div>
+      <div class="control-item"><kbd>Space</kbd><span>점프</span></div>
+      <div class="control-item accent"><kbd>E</kbd><span>랜덤 동작 (주민 반응!)</span></div>
+      <div class="control-item accent-cyan"><kbd>F</kbd><span>NPC 대화 · 동물 쓰다듬기</span></div>
+      <div class="control-item"><kbd>마우스 드래그 / 휠</kbd><span>카메라 회전·줌</span></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1460 @@
+{
+  "model": {
+    "name": "Neon Samurai Mecha Akira",
+    "file": "models/neon-samurai-mecha-akira-small.glb",
+    "bytes": 7314964,
+    "sourceAnimatedBytes": 23778900,
+    "bones": 52,
+    "compression": "Draco + WebP"
+  },
+  "totalAnimations": 168,
+  "totalPackBytes": 10837832,
+  "categories": [
+    {
+      "id": "parkour",
+      "nameKo": "파쿠르 · 아크로바틱",
+      "nameEn": "Parkour & Acrobatics",
+      "color": "#00f0ff",
+      "featured": true,
+      "packFile": "animations/parkour.glb",
+      "packBytes": 619212,
+      "count": 15
+    },
+    {
+      "id": "dance",
+      "nameKo": "댄스 · 퍼포먼스",
+      "nameEn": "Dance & Groove",
+      "color": "#ff2a85",
+      "featured": true,
+      "packFile": "animations/dance.glb",
+      "packBytes": 3894620,
+      "count": 24
+    },
+    {
+      "id": "sword",
+      "nameKo": "검술 · 사무라이",
+      "nameEn": "Sword & Katana",
+      "color": "#ff3b30",
+      "featured": true,
+      "packFile": "animations/sword.glb",
+      "packBytes": 505100,
+      "count": 16
+    },
+    {
+      "id": "locomotion",
+      "nameKo": "이동 · 달리기",
+      "nameEn": "Walk & Run",
+      "color": "#38bdf8",
+      "featured": false,
+      "packFile": "animations/locomotion.glb",
+      "packBytes": 715796,
+      "count": 20
+    },
+    {
+      "id": "idle",
+      "nameKo": "대기 · 스탠스",
+      "nameEn": "Idle & Stances",
+      "color": "#a78bfa",
+      "featured": false,
+      "packFile": "animations/idle.glb",
+      "packBytes": 1119176,
+      "count": 18
+    },
+    {
+      "id": "martial_arts",
+      "nameKo": "격투 · 무술",
+      "nameEn": "Martial Arts",
+      "color": "#fb923c",
+      "featured": false,
+      "packFile": "animations/martial_arts.glb",
+      "packBytes": 770684,
+      "count": 18
+    },
+    {
+      "id": "magic",
+      "nameKo": "마법 · 에너지",
+      "nameEn": "Magic & Energy",
+      "color": "#c084fc",
+      "featured": false,
+      "packFile": "animations/magic.glb",
+      "packBytes": 785564,
+      "count": 12
+    },
+    {
+      "id": "ranged",
+      "nameKo": "원거리 · 전술",
+      "nameEn": "Ranged & Tactical",
+      "color": "#34d399",
+      "featured": false,
+      "packFile": "animations/ranged.glb",
+      "packBytes": 374628,
+      "count": 9
+    },
+    {
+      "id": "emote",
+      "nameKo": "감정표현 · 제스처",
+      "nameEn": "Emotes & Gestures",
+      "color": "#facc15",
+      "featured": false,
+      "packFile": "animations/emote.glb",
+      "packBytes": 1533644,
+      "count": 24
+    },
+    {
+      "id": "reaction",
+      "nameKo": "피격 · 다운 · 기상",
+      "nameEn": "Hit & Recovery",
+      "color": "#f87171",
+      "featured": false,
+      "packFile": "animations/reaction.glb",
+      "packBytes": 519408,
+      "count": 12
+    }
+  ],
+  "animations": [
+    {
+      "name": "jump",
+      "labelKo": "제자리 점프",
+      "labelEn": "Jump",
+      "category": "parkour",
+      "duration": 2.167,
+      "hasRootMotion": false
+    },
+    {
+      "name": "running_jump",
+      "labelKo": "달리기 점프",
+      "labelEn": "Running Jump",
+      "category": "parkour",
+      "duration": 0.9,
+      "hasRootMotion": true
+    },
+    {
+      "name": "jump_attack",
+      "labelKo": "점프 어택",
+      "labelEn": "Jump Attack",
+      "category": "parkour",
+      "duration": 3.8,
+      "hasRootMotion": true
+    },
+    {
+      "name": "jump_away",
+      "labelKo": "뒤로 점프 회피",
+      "labelEn": "Jump Away",
+      "category": "parkour",
+      "duration": 2.633,
+      "hasRootMotion": true
+    },
+    {
+      "name": "backflip",
+      "labelKo": "백플립 (공중제비)",
+      "labelEn": "Backflip",
+      "category": "parkour",
+      "duration": 4.1,
+      "hasRootMotion": true
+    },
+    {
+      "name": "front_flip",
+      "labelKo": "프론트 플립",
+      "labelEn": "Front Flip",
+      "category": "parkour",
+      "duration": 1.667,
+      "hasRootMotion": true
+    },
+    {
+      "name": "running_front_flip",
+      "labelKo": "러닝 프론트 플립",
+      "labelEn": "Running Front Flip",
+      "category": "parkour",
+      "duration": 1.1,
+      "hasRootMotion": true
+    },
+    {
+      "name": "cartwheel",
+      "labelKo": "옆돌기 (카트휠)",
+      "labelEn": "Cartwheel",
+      "category": "parkour",
+      "duration": 3.533,
+      "hasRootMotion": true
+    },
+    {
+      "name": "aerial_evade",
+      "labelKo": "공중 회피",
+      "labelEn": "Aerial Evade",
+      "category": "parkour",
+      "duration": 3.667,
+      "hasRootMotion": true
+    },
+    {
+      "name": "corkscrew_evade",
+      "labelKo": "코르크스크류 회피",
+      "labelEn": "Corkscrew Evade",
+      "category": "parkour",
+      "duration": 2.5,
+      "hasRootMotion": true
+    },
+    {
+      "name": "running_slide",
+      "labelKo": "슬라이딩",
+      "labelEn": "Running Slide",
+      "category": "parkour",
+      "duration": 1.533,
+      "hasRootMotion": true
+    },
+    {
+      "name": "falling_idle",
+      "labelKo": "공중 낙하",
+      "labelEn": "Falling Idle",
+      "category": "parkour",
+      "duration": 0.7,
+      "hasRootMotion": false
+    },
+    {
+      "name": "hard_landing",
+      "labelKo": "강착지",
+      "labelEn": "Hard Landing",
+      "category": "parkour",
+      "duration": 2.0,
+      "hasRootMotion": true
+    },
+    {
+      "name": "falling_to_roll",
+      "labelKo": "낙법 구르기",
+      "labelEn": "Falling To Roll",
+      "category": "parkour",
+      "duration": 2.133,
+      "hasRootMotion": true
+    },
+    {
+      "name": "dive_roll",
+      "labelKo": "다이브 롤",
+      "labelEn": "Dive Roll",
+      "category": "parkour",
+      "duration": 2.367,
+      "hasRootMotion": true
+    },
+    {
+      "name": "gangnam_style",
+      "labelKo": "강남스타일",
+      "labelEn": "Gangnam Style",
+      "category": "dance",
+      "duration": 12.367,
+      "hasRootMotion": true
+    },
+    {
+      "name": "robot_dance",
+      "labelKo": "로봇 댄스",
+      "labelEn": "Robot Dance",
+      "category": "dance",
+      "duration": 15.433,
+      "hasRootMotion": true
+    },
+    {
+      "name": "breakdance_uprock",
+      "labelKo": "브레이크댄스 업락",
+      "labelEn": "Breakdance Uprock",
+      "category": "dance",
+      "duration": 2.1,
+      "hasRootMotion": true
+    },
+    {
+      "name": "breakdance_footwork",
+      "labelKo": "브레이크댄스 풋워크",
+      "labelEn": "Breakdance Footwork",
+      "category": "dance",
+      "duration": 3.167,
+      "hasRootMotion": true
+    },
+    {
+      "name": "breakdance_flair",
+      "labelKo": "브레이크댄스 플레어",
+      "labelEn": "Breakdance Flair",
+      "category": "dance",
+      "duration": 1.0,
+      "hasRootMotion": true
+    },
+    {
+      "name": "hip_hop_slide",
+      "labelKo": "힙합 슬라이드",
+      "labelEn": "Hip Hop Slide",
+      "category": "dance",
+      "duration": 4.467,
+      "hasRootMotion": true
+    },
+    {
+      "name": "hip_hop_side_step",
+      "labelKo": "힙합 사이드 스텝",
+      "labelEn": "Hip Hop Side Step",
+      "category": "dance",
+      "duration": 17.233,
+      "hasRootMotion": true
+    },
+    {
+      "name": "running_man",
+      "labelKo": "러닝맨 댄스",
+      "labelEn": "Running Man",
+      "category": "dance",
+      "duration": 10.833,
+      "hasRootMotion": false
+    },
+    {
+      "name": "house_dance",
+      "labelKo": "하우스 댄스",
+      "labelEn": "House Dance",
+      "category": "dance",
+      "duration": 21.367,
+      "hasRootMotion": true
+    },
+    {
+      "name": "jazz_dance",
+      "labelKo": "재즈 댄스",
+      "labelEn": "Jazz Dance",
+      "category": "dance",
+      "duration": 5.433,
+      "hasRootMotion": false
+    },
+    {
+      "name": "swing_dance",
+      "labelKo": "스윙 댄스",
+      "labelEn": "Swing Dance",
+      "category": "dance",
+      "duration": 24.7,
+      "hasRootMotion": true
+    },
+    {
+      "name": "salsa_dance",
+      "labelKo": "살사 댄스",
+      "labelEn": "Salsa Dance",
+      "category": "dance",
+      "duration": 28.1,
+      "hasRootMotion": true
+    },
+    {
+      "name": "samba_dance",
+      "labelKo": "삼바 댄스",
+      "labelEn": "Samba Dance",
+      "category": "dance",
+      "duration": 19.8,
+      "hasRootMotion": true
+    },
+    {
+      "name": "rumba_dance",
+      "labelKo": "룸바 댄스",
+      "labelEn": "Rumba Dance",
+      "category": "dance",
+      "duration": 2.367,
+      "hasRootMotion": false
+    },
+    {
+      "name": "belly_dance",
+      "labelKo": "벨리 댄스",
+      "labelEn": "Belly Dance",
+      "category": "dance",
+      "duration": 19.633,
+      "hasRootMotion": true
+    },
+    {
+      "name": "belly_dance_groove",
+      "labelKo": "벨리 그루브",
+      "labelEn": "Belly Dance Groove",
+      "category": "dance",
+      "duration": 25.367,
+      "hasRootMotion": true
+    },
+    {
+      "name": "twist_dance",
+      "labelKo": "트위스트 댄스",
+      "labelEn": "Twist Dance",
+      "category": "dance",
+      "duration": 9.433,
+      "hasRootMotion": false
+    },
+    {
+      "name": "macarena_dance",
+      "labelKo": "마카레나",
+      "labelEn": "Macarena Dance",
+      "category": "dance",
+      "duration": 8.233,
+      "hasRootMotion": false
+    },
+    {
+      "name": "ymca_dance",
+      "labelKo": "YMCA 댄스",
+      "labelEn": "Ymca Dance",
+      "category": "dance",
+      "duration": 4.5,
+      "hasRootMotion": false
+    },
+    {
+      "name": "chicken_dance",
+      "labelKo": "치킨 댄스",
+      "labelEn": "Chicken Dance",
+      "category": "dance",
+      "duration": 4.767,
+      "hasRootMotion": false
+    },
+    {
+      "name": "silly_dance",
+      "labelKo": "코믹 댄스",
+      "labelEn": "Silly Dance",
+      "category": "dance",
+      "duration": 3.833,
+      "hasRootMotion": false
+    },
+    {
+      "name": "thriller_part_1",
+      "labelKo": "스릴러 댄스 Pt.1",
+      "labelEn": "Thriller Part 1",
+      "category": "dance",
+      "duration": 29.833,
+      "hasRootMotion": true
+    },
+    {
+      "name": "thriller_part_2",
+      "labelKo": "스릴러 댄스 Pt.2",
+      "labelEn": "Thriller Part 2",
+      "category": "dance",
+      "duration": 18.833,
+      "hasRootMotion": true
+    },
+    {
+      "name": "northern_soul_spin",
+      "labelKo": "노던 소울 스핀",
+      "labelEn": "Northern Soul Spin",
+      "category": "dance",
+      "duration": 4.033,
+      "hasRootMotion": true
+    },
+    {
+      "name": "sword_inward_slash",
+      "labelKo": "안쪽 베기",
+      "labelEn": "Sword Inward Slash",
+      "category": "sword",
+      "duration": 2.2,
+      "hasRootMotion": false
+    },
+    {
+      "name": "sword_outward_slash",
+      "labelKo": "바깥 베기",
+      "labelEn": "Sword Outward Slash",
+      "category": "sword",
+      "duration": 2.033,
+      "hasRootMotion": false
+    },
+    {
+      "name": "one_hand_sword_combo",
+      "labelKo": "한손검 연속 베기",
+      "labelEn": "One Hand Sword Combo",
+      "category": "sword",
+      "duration": 4.533,
+      "hasRootMotion": true
+    },
+    {
+      "name": "thrust_slash",
+      "labelKo": "찌르기 후 베기",
+      "labelEn": "Thrust Slash",
+      "category": "sword",
+      "duration": 3.0,
+      "hasRootMotion": true
+    },
+    {
+      "name": "sword_and_shield_attack",
+      "labelKo": "검방패 공격",
+      "labelEn": "Sword And Shield Attack",
+      "category": "sword",
+      "duration": 1.733,
+      "hasRootMotion": true
+    },
+    {
+      "name": "sword_and_shield_slash",
+      "labelKo": "검방패 베기",
+      "labelEn": "Sword And Shield Slash",
+      "category": "sword",
+      "duration": 1.367,
+      "hasRootMotion": true
+    },
+    {
+      "name": "sword_and_shield_block",
+      "labelKo": "검방패 방어",
+      "labelEn": "Sword And Shield Block",
+      "category": "sword",
+      "duration": 1.4,
+      "hasRootMotion": false
+    },
+    {
+      "name": "sword_and_shield_kick",
+      "labelKo": "검방패 킥",
+      "labelEn": "Sword And Shield Kick",
+      "category": "sword",
+      "duration": 1.2,
+      "hasRootMotion": true
+    },
+    {
+      "name": "sword_and_shield_power_up",
+      "labelKo": "검방패 기합",
+      "labelEn": "Sword And Shield Power Up",
+      "category": "sword",
+      "duration": 2.367,
+      "hasRootMotion": false
+    },
+    {
+      "name": "great_sword_slash",
+      "labelKo": "대검 베기",
+      "labelEn": "Great Sword Slash",
+      "category": "sword",
+      "duration": 1.833,
+      "hasRootMotion": true
+    },
+    {
+      "name": "great_sword_attack",
+      "labelKo": "대검 강타",
+      "labelEn": "Great Sword Attack",
+      "category": "sword",
+      "duration": 1.2,
+      "hasRootMotion": false
+    },
+    {
+      "name": "great_sword_spin_attack",
+      "labelKo": "대검 회전 베기",
+      "labelEn": "Great Sword Spin Attack",
+      "category": "sword",
+      "duration": 1.867,
+      "hasRootMotion": true
+    },
+    {
+      "name": "great_sword_jump_attack",
+      "labelKo": "대검 점프 찍기",
+      "labelEn": "Great Sword Jump Attack",
+      "category": "sword",
+      "duration": 2.167,
+      "hasRootMotion": true
+    },
+    {
+      "name": "great_sword_power_up",
+      "labelKo": "대검 파워업",
+      "labelEn": "Great Sword Power Up",
+      "category": "sword",
+      "duration": 3.5,
+      "hasRootMotion": false
+    },
+    {
+      "name": "double_dagger_stab",
+      "labelKo": "쌍단검 찌르기",
+      "labelEn": "Double Dagger Stab",
+      "category": "sword",
+      "duration": 3.067,
+      "hasRootMotion": false
+    },
+    {
+      "name": "heavy_weapon_swing",
+      "labelKo": "중무기 휘두르기",
+      "labelEn": "Heavy Weapon Swing",
+      "category": "sword",
+      "duration": 5.2,
+      "hasRootMotion": false
+    },
+    {
+      "name": "standard_walk",
+      "labelKo": "기본 걷기",
+      "labelEn": "Standard Walk",
+      "category": "locomotion",
+      "duration": 1.167,
+      "hasRootMotion": false
+    },
+    {
+      "name": "standard_run",
+      "labelKo": "기본 달리기",
+      "labelEn": "Standard Run",
+      "category": "locomotion",
+      "duration": 0.733,
+      "hasRootMotion": false
+    },
+    {
+      "name": "fast_run",
+      "labelKo": "빠르게 달리기",
+      "labelEn": "Fast Run",
+      "category": "locomotion",
+      "duration": 0.533,
+      "hasRootMotion": false
+    },
+    {
+      "name": "sprint",
+      "labelKo": "전력 질주",
+      "labelEn": "Sprint",
+      "category": "locomotion",
+      "duration": 0.533,
+      "hasRootMotion": false
+    },
+    {
+      "name": "jogging",
+      "labelKo": "조깅",
+      "labelEn": "Jogging",
+      "category": "locomotion",
+      "duration": 2.567,
+      "hasRootMotion": false
+    },
+    {
+      "name": "slow_run",
+      "labelKo": "천천히 뛰기",
+      "labelEn": "Slow Run",
+      "category": "locomotion",
+      "duration": 0.733,
+      "hasRootMotion": false
+    },
+    {
+      "name": "sword_and_shield_run",
+      "labelKo": "무장 달리기",
+      "labelEn": "Sword And Shield Run",
+      "category": "locomotion",
+      "duration": 0.7,
+      "hasRootMotion": false
+    },
+    {
+      "name": "walk_backward",
+      "labelKo": "뒷걸음질",
+      "labelEn": "Walk Backward",
+      "category": "locomotion",
+      "duration": 1.233,
+      "hasRootMotion": false
+    },
+    {
+      "name": "run_backward",
+      "labelKo": "뒤로 뛰기",
+      "labelEn": "Run Backward",
+      "category": "locomotion",
+      "duration": 0.633,
+      "hasRootMotion": false
+    },
+    {
+      "name": "sneak_walk",
+      "labelKo": "은신 걷기",
+      "labelEn": "Sneak Walk",
+      "category": "locomotion",
+      "duration": 0.9,
+      "hasRootMotion": false
+    },
+    {
+      "name": "sneaking_forward",
+      "labelKo": "은신 전진",
+      "labelEn": "Sneaking Forward",
+      "category": "locomotion",
+      "duration": 1.667,
+      "hasRootMotion": false
+    },
+    {
+      "name": "happy_walk",
+      "labelKo": "신나게 걷기",
+      "labelEn": "Happy Walk",
+      "category": "locomotion",
+      "duration": 1.1,
+      "hasRootMotion": false
+    },
+    {
+      "name": "swagger_walk",
+      "labelKo": "스웨거 워킹",
+      "labelEn": "Swagger Walk",
+      "category": "locomotion",
+      "duration": 2.8,
+      "hasRootMotion": false
+    },
+    {
+      "name": "strut_walk",
+      "labelKo": "당당하게 걷기",
+      "labelEn": "Strut Walk",
+      "category": "locomotion",
+      "duration": 1.433,
+      "hasRootMotion": false
+    },
+    {
+      "name": "catwalk_walk",
+      "labelKo": "캣워크",
+      "labelEn": "Catwalk Walk",
+      "category": "locomotion",
+      "duration": 15.133,
+      "hasRootMotion": true
+    },
+    {
+      "name": "brutal_walk",
+      "labelKo": "위압적 걷기",
+      "labelEn": "Brutal Walk",
+      "category": "locomotion",
+      "duration": 1.433,
+      "hasRootMotion": false
+    },
+    {
+      "name": "drunk_walk",
+      "labelKo": "비틀거리며 걷기",
+      "labelEn": "Drunk Walk",
+      "category": "locomotion",
+      "duration": 3.0,
+      "hasRootMotion": true
+    },
+    {
+      "name": "injured_walk",
+      "labelKo": "부상 걷기",
+      "labelEn": "Injured Walk",
+      "category": "locomotion",
+      "duration": 1.633,
+      "hasRootMotion": false
+    },
+    {
+      "name": "sad_walk",
+      "labelKo": "우울하게 걷기",
+      "labelEn": "Sad Walk",
+      "category": "locomotion",
+      "duration": 1.467,
+      "hasRootMotion": false
+    },
+    {
+      "name": "goofy_run",
+      "labelKo": "코믹 달리기",
+      "labelEn": "Goofy Run",
+      "category": "locomotion",
+      "duration": 0.633,
+      "hasRootMotion": false
+    },
+    {
+      "name": "breathing_idle",
+      "labelKo": "호흡 대기",
+      "labelEn": "Breathing Idle",
+      "category": "idle",
+      "duration": 9.933,
+      "hasRootMotion": false
+    },
+    {
+      "name": "standing_idle",
+      "labelKo": "기본 서기",
+      "labelEn": "Standing Idle",
+      "category": "idle",
+      "duration": 6.0,
+      "hasRootMotion": false
+    },
+    {
+      "name": "neutral_idle",
+      "labelKo": "중립 대기",
+      "labelEn": "Neutral Idle",
+      "category": "idle",
+      "duration": 8.767,
+      "hasRootMotion": false
+    },
+    {
+      "name": "ninja_idle",
+      "labelKo": "닌자 스탠스",
+      "labelEn": "Ninja Idle",
+      "category": "idle",
+      "duration": 9.167,
+      "hasRootMotion": false
+    },
+    {
+      "name": "fight_idle",
+      "labelKo": "전투 자세",
+      "labelEn": "Fight Idle",
+      "category": "idle",
+      "duration": 2.367,
+      "hasRootMotion": false
+    },
+    {
+      "name": "boxing_stance",
+      "labelKo": "복싱 스탠스",
+      "labelEn": "Boxing Stance",
+      "category": "idle",
+      "duration": 3.3,
+      "hasRootMotion": false
+    },
+    {
+      "name": "sword_and_shield_idle",
+      "labelKo": "검방패 대기",
+      "labelEn": "Sword And Shield Idle",
+      "category": "idle",
+      "duration": 3.667,
+      "hasRootMotion": false
+    },
+    {
+      "name": "great_sword_idle",
+      "labelKo": "대검 대기",
+      "labelEn": "Great Sword Idle",
+      "category": "idle",
+      "duration": 2.0,
+      "hasRootMotion": false
+    },
+    {
+      "name": "pistol_idle",
+      "labelKo": "권총 대기",
+      "labelEn": "Pistol Idle",
+      "category": "idle",
+      "duration": 4.0,
+      "hasRootMotion": false
+    },
+    {
+      "name": "rifle_aim_idle",
+      "labelKo": "라이플 조준 대기",
+      "labelEn": "Rifle Aim Idle",
+      "category": "idle",
+      "duration": 2.1,
+      "hasRootMotion": false
+    },
+    {
+      "name": "look_around_idle",
+      "labelKo": "주위 둘러보기",
+      "labelEn": "Look Around Idle",
+      "category": "idle",
+      "duration": 4.0,
+      "hasRootMotion": false
+    },
+    {
+      "name": "happy_idle",
+      "labelKo": "기분 좋은 대기",
+      "labelEn": "Happy Idle",
+      "category": "idle",
+      "duration": 2.933,
+      "hasRootMotion": false
+    },
+    {
+      "name": "victory_idle",
+      "labelKo": "승리 대기",
+      "labelEn": "Victory Idle",
+      "category": "idle",
+      "duration": 1.8,
+      "hasRootMotion": false
+    },
+    {
+      "name": "bored_idle",
+      "labelKo": "지루한 대기",
+      "labelEn": "Bored Idle",
+      "category": "idle",
+      "duration": 10.667,
+      "hasRootMotion": false
+    },
+    {
+      "name": "sad_idle",
+      "labelKo": "우울한 대기",
+      "labelEn": "Sad Idle",
+      "category": "idle",
+      "duration": 4.0,
+      "hasRootMotion": false
+    },
+    {
+      "name": "defeat_idle",
+      "labelKo": "패배 대기",
+      "labelEn": "Defeat Idle",
+      "category": "idle",
+      "duration": 1.633,
+      "hasRootMotion": false
+    },
+    {
+      "name": "dwarf_idle",
+      "labelKo": "묵직한 대기",
+      "labelEn": "Dwarf Idle",
+      "category": "idle",
+      "duration": 4.433,
+      "hasRootMotion": false
+    },
+    {
+      "name": "orc_idle",
+      "labelKo": "야성적 대기",
+      "labelEn": "Orc Idle",
+      "category": "idle",
+      "duration": 6.667,
+      "hasRootMotion": false
+    },
+    {
+      "name": "jab_cross",
+      "labelKo": "원투 펀치",
+      "labelEn": "Jab Cross",
+      "category": "martial_arts",
+      "duration": 1.967,
+      "hasRootMotion": false
+    },
+    {
+      "name": "cross_punch",
+      "labelKo": "크로스 펀치",
+      "labelEn": "Cross Punch",
+      "category": "martial_arts",
+      "duration": 2.0,
+      "hasRootMotion": false
+    },
+    {
+      "name": "hook_punch",
+      "labelKo": "훅 펀치",
+      "labelEn": "Hook Punch",
+      "category": "martial_arts",
+      "duration": 2.167,
+      "hasRootMotion": false
+    },
+    {
+      "name": "combo_punch",
+      "labelKo": "연속 콤보 펀치",
+      "labelEn": "Combo Punch",
+      "category": "martial_arts",
+      "duration": 2.967,
+      "hasRootMotion": false
+    },
+    {
+      "name": "boxing_jab",
+      "labelKo": "복싱 잽",
+      "labelEn": "Boxing Jab",
+      "category": "martial_arts",
+      "duration": 1.733,
+      "hasRootMotion": true
+    },
+    {
+      "name": "elbow_punch",
+      "labelKo": "엘보우 타격",
+      "labelEn": "Elbow Punch",
+      "category": "martial_arts",
+      "duration": 1.667,
+      "hasRootMotion": false
+    },
+    {
+      "name": "elbow_uppercut_combo",
+      "labelKo": "엘보우 어퍼컷 콤보",
+      "labelEn": "Elbow Uppercut Combo",
+      "category": "martial_arts",
+      "duration": 2.433,
+      "hasRootMotion": false
+    },
+    {
+      "name": "backflip_to_uppercut",
+      "labelKo": "백플립 어퍼컷",
+      "labelEn": "Backflip To Uppercut",
+      "category": "martial_arts",
+      "duration": 5.833,
+      "hasRootMotion": true
+    },
+    {
+      "name": "thrust_kick",
+      "labelKo": "프론트 킥",
+      "labelEn": "Thrust Kick",
+      "category": "martial_arts",
+      "duration": 2.167,
+      "hasRootMotion": false
+    },
+    {
+      "name": "inside_crescent_kick",
+      "labelKo": "반달 차기",
+      "labelEn": "Inside Crescent Kick",
+      "category": "martial_arts",
+      "duration": 2.667,
+      "hasRootMotion": true
+    },
+    {
+      "name": "hurricane_kick",
+      "labelKo": "허리케인 킥",
+      "labelEn": "Hurricane Kick",
+      "category": "martial_arts",
+      "duration": 1.833,
+      "hasRootMotion": true
+    },
+    {
+      "name": "flying_kick",
+      "labelKo": "날아차기",
+      "labelEn": "Flying Kick",
+      "category": "martial_arts",
+      "duration": 1.5,
+      "hasRootMotion": true
+    },
+    {
+      "name": "flying_bicycle_kick",
+      "labelKo": "바이시클 킥",
+      "labelEn": "Flying Bicycle Kick",
+      "category": "martial_arts",
+      "duration": 0.667,
+      "hasRootMotion": true
+    },
+    {
+      "name": "flip_kick",
+      "labelKo": "플립 킥",
+      "labelEn": "Flip Kick",
+      "category": "martial_arts",
+      "duration": 2.8,
+      "hasRootMotion": true
+    },
+    {
+      "name": "drop_kick",
+      "labelKo": "드롭 킥",
+      "labelEn": "Drop Kick",
+      "category": "martial_arts",
+      "duration": 2.9,
+      "hasRootMotion": true
+    },
+    {
+      "name": "capoeira_kicks",
+      "labelKo": "카포에라 콤보",
+      "labelEn": "Capoeira Kicks",
+      "category": "martial_arts",
+      "duration": 17.7,
+      "hasRootMotion": true
+    },
+    {
+      "name": "headbutt",
+      "labelKo": "박치기",
+      "labelEn": "Headbutt",
+      "category": "martial_arts",
+      "duration": 2.1,
+      "hasRootMotion": true
+    },
+    {
+      "name": "blocking",
+      "labelKo": "가드 방어",
+      "labelEn": "Blocking",
+      "category": "martial_arts",
+      "duration": 1.333,
+      "hasRootMotion": false
+    },
+    {
+      "name": "fireball",
+      "labelKo": "파이어볼 발사",
+      "labelEn": "Fireball",
+      "category": "magic",
+      "duration": 3.367,
+      "hasRootMotion": false
+    },
+    {
+      "name": "magic_spell_casting",
+      "labelKo": "주문 시전",
+      "labelEn": "Magic Spell Casting",
+      "category": "magic",
+      "duration": 4.267,
+      "hasRootMotion": true
+    },
+    {
+      "name": "magic_heal",
+      "labelKo": "힐링 스펠",
+      "labelEn": "Magic Heal",
+      "category": "magic",
+      "duration": 2.667,
+      "hasRootMotion": true
+    },
+    {
+      "name": "summon_spell",
+      "labelKo": "소환 주문",
+      "labelEn": "Summon Spell",
+      "category": "magic",
+      "duration": 4.2,
+      "hasRootMotion": true
+    },
+    {
+      "name": "casting_spell",
+      "labelKo": "대마법 캐스팅",
+      "labelEn": "Casting Spell",
+      "category": "magic",
+      "duration": 7.7,
+      "hasRootMotion": true
+    },
+    {
+      "name": "magic_1h_upward",
+      "labelKo": "한손 마법 (상향)",
+      "labelEn": "Magic 1h Upward",
+      "category": "magic",
+      "duration": 2.267,
+      "hasRootMotion": false
+    },
+    {
+      "name": "magic_1h_forward",
+      "labelKo": "한손 마법 (전방)",
+      "labelEn": "Magic 1h Forward",
+      "category": "magic",
+      "duration": 2.3,
+      "hasRootMotion": false
+    },
+    {
+      "name": "magic_1h_sweep",
+      "labelKo": "한손 마법 (휩쓸기)",
+      "labelEn": "Magic 1h Sweep",
+      "category": "magic",
+      "duration": 2.2,
+      "hasRootMotion": false
+    },
+    {
+      "name": "magic_2h_blast",
+      "labelKo": "양손 에너지 블래스트",
+      "labelEn": "Magic 2h Blast",
+      "category": "magic",
+      "duration": 3.267,
+      "hasRootMotion": false
+    },
+    {
+      "name": "magic_2h_slam",
+      "labelKo": "양손 지면 강타",
+      "labelEn": "Magic 2h Slam",
+      "category": "magic",
+      "duration": 2.967,
+      "hasRootMotion": false
+    },
+    {
+      "name": "magic_2h_beam",
+      "labelKo": "양손 에너지 빔",
+      "labelEn": "Magic 2h Beam",
+      "category": "magic",
+      "duration": 4.3,
+      "hasRootMotion": false
+    },
+    {
+      "name": "magic_idle",
+      "labelKo": "마법 부유 대기",
+      "labelEn": "Magic Idle",
+      "category": "magic",
+      "duration": 11.4,
+      "hasRootMotion": false
+    },
+    {
+      "name": "shooting_arrow",
+      "labelKo": "활 쏘기",
+      "labelEn": "Shooting Arrow",
+      "category": "ranged",
+      "duration": 5.0,
+      "hasRootMotion": false
+    },
+    {
+      "name": "bow_overdraw",
+      "labelKo": "강활 당기기",
+      "labelEn": "Bow Overdraw",
+      "category": "ranged",
+      "duration": 3.767,
+      "hasRootMotion": false
+    },
+    {
+      "name": "bow_equip",
+      "labelKo": "활 꺼내기",
+      "labelEn": "Bow Equip",
+      "category": "ranged",
+      "duration": 0.9,
+      "hasRootMotion": false
+    },
+    {
+      "name": "drawing_gun",
+      "labelKo": "총 꺼내기",
+      "labelEn": "Drawing Gun",
+      "category": "ranged",
+      "duration": 2.0,
+      "hasRootMotion": false
+    },
+    {
+      "name": "firing_rifle",
+      "labelKo": "라이플 사격",
+      "labelEn": "Firing Rifle",
+      "category": "ranged",
+      "duration": 1.367,
+      "hasRootMotion": false
+    },
+    {
+      "name": "crouch_fire_rifle",
+      "labelKo": "앉아 쏴",
+      "labelEn": "Crouch Fire Rifle",
+      "category": "ranged",
+      "duration": 1.033,
+      "hasRootMotion": false
+    },
+    {
+      "name": "grenade_throw",
+      "labelKo": "수류탄 투척",
+      "labelEn": "Grenade Throw",
+      "category": "ranged",
+      "duration": 8.167,
+      "hasRootMotion": false
+    },
+    {
+      "name": "turnaround_aim",
+      "labelKo": "회전 조준",
+      "labelEn": "Turnaround Aim",
+      "category": "ranged",
+      "duration": 2.0,
+      "hasRootMotion": true
+    },
+    {
+      "name": "rifle_sprint",
+      "labelKo": "전술 질주",
+      "labelEn": "Rifle Sprint",
+      "category": "ranged",
+      "duration": 0.5,
+      "hasRootMotion": false
+    },
+    {
+      "name": "clapping",
+      "labelKo": "박수",
+      "labelEn": "Clapping",
+      "category": "emote",
+      "duration": 1.167,
+      "hasRootMotion": false
+    },
+    {
+      "name": "cheering",
+      "labelKo": "환호",
+      "labelEn": "Cheering",
+      "category": "emote",
+      "duration": 2.9,
+      "hasRootMotion": false
+    },
+    {
+      "name": "victory",
+      "labelKo": "승리 포즈",
+      "labelEn": "Victory",
+      "category": "emote",
+      "duration": 8.533,
+      "hasRootMotion": false
+    },
+    {
+      "name": "waving",
+      "labelKo": "손 흔들기",
+      "labelEn": "Waving",
+      "category": "emote",
+      "duration": 1.467,
+      "hasRootMotion": false
+    },
+    {
+      "name": "two_hand_wave",
+      "labelKo": "양손 흔들기",
+      "labelEn": "Two Hand Wave",
+      "category": "emote",
+      "duration": 3.167,
+      "hasRootMotion": false
+    },
+    {
+      "name": "salute",
+      "labelKo": "경례",
+      "labelEn": "Salute",
+      "category": "emote",
+      "duration": 2.833,
+      "hasRootMotion": false
+    },
+    {
+      "name": "formal_bow",
+      "labelKo": "정중히 인사",
+      "labelEn": "Formal Bow",
+      "category": "emote",
+      "duration": 2.733,
+      "hasRootMotion": false
+    },
+    {
+      "name": "thumbs_up",
+      "labelKo": "엄지 척",
+      "labelEn": "Thumbs Up",
+      "category": "emote",
+      "duration": 4.167,
+      "hasRootMotion": true
+    },
+    {
+      "name": "laughing",
+      "labelKo": "웃기",
+      "labelEn": "Laughing",
+      "category": "emote",
+      "duration": 9.767,
+      "hasRootMotion": false
+    },
+    {
+      "name": "excited",
+      "labelKo": "흥분 · 기쁨",
+      "labelEn": "Excited",
+      "category": "emote",
+      "duration": 6.567,
+      "hasRootMotion": false
+    },
+    {
+      "name": "blow_a_kiss",
+      "labelKo": "손키스",
+      "labelEn": "Blow A Kiss",
+      "category": "emote",
+      "duration": 4.567,
+      "hasRootMotion": false
+    },
+    {
+      "name": "thankful",
+      "labelKo": "감사 인사",
+      "labelEn": "Thankful",
+      "category": "emote",
+      "duration": 3.0,
+      "hasRootMotion": false
+    },
+    {
+      "name": "shrugging",
+      "labelKo": "으쓱하기",
+      "labelEn": "Shrugging",
+      "category": "emote",
+      "duration": 2.0,
+      "hasRootMotion": false
+    },
+    {
+      "name": "head_nod_yes",
+      "labelKo": "고개 끄덕임",
+      "labelEn": "Head Nod Yes",
+      "category": "emote",
+      "duration": 2.6,
+      "hasRootMotion": false
+    },
+    {
+      "name": "acknowledging",
+      "labelKo": "수긍하기",
+      "labelEn": "Acknowledging",
+      "category": "emote",
+      "duration": 1.933,
+      "hasRootMotion": false
+    },
+    {
+      "name": "pointing_forward",
+      "labelKo": "전방 가리키기",
+      "labelEn": "Pointing Forward",
+      "category": "emote",
+      "duration": 4.7,
+      "hasRootMotion": false
+    },
+    {
+      "name": "angry_gesture",
+      "labelKo": "분노 제스처",
+      "labelEn": "Angry Gesture",
+      "category": "emote",
+      "duration": 3.267,
+      "hasRootMotion": false
+    },
+    {
+      "name": "yelling",
+      "labelKo": "외치기",
+      "labelEn": "Yelling",
+      "category": "emote",
+      "duration": 7.833,
+      "hasRootMotion": false
+    },
+    {
+      "name": "roar",
+      "labelKo": "포효",
+      "labelEn": "Roar",
+      "category": "emote",
+      "duration": 5.4,
+      "hasRootMotion": true
+    },
+    {
+      "name": "flexing_muscles",
+      "labelKo": "근육 자랑",
+      "labelEn": "Flexing Muscles",
+      "category": "emote",
+      "duration": 4.667,
+      "hasRootMotion": false
+    },
+    {
+      "name": "taunt",
+      "labelKo": "도발",
+      "labelEn": "Taunt",
+      "category": "emote",
+      "duration": 3.233,
+      "hasRootMotion": false
+    },
+    {
+      "name": "dismissing_gesture",
+      "labelKo": "손사래",
+      "labelEn": "Dismissing Gesture",
+      "category": "emote",
+      "duration": 2.233,
+      "hasRootMotion": false
+    },
+    {
+      "name": "defeated",
+      "labelKo": "좌절",
+      "labelEn": "Defeated",
+      "category": "emote",
+      "duration": 6.733,
+      "hasRootMotion": false
+    },
+    {
+      "name": "crying",
+      "labelKo": "울기",
+      "labelEn": "Crying",
+      "category": "emote",
+      "duration": 6.267,
+      "hasRootMotion": false
+    },
+    {
+      "name": "hit_reaction",
+      "labelKo": "피격 반응",
+      "labelEn": "Hit Reaction",
+      "category": "reaction",
+      "duration": 1.833,
+      "hasRootMotion": false
+    },
+    {
+      "name": "body_blow_impact",
+      "labelKo": "복부 강타 피격",
+      "labelEn": "Body Blow Impact",
+      "category": "reaction",
+      "duration": 2.567,
+      "hasRootMotion": true
+    },
+    {
+      "name": "livershot_knockdown",
+      "labelKo": "급소 피격 다운",
+      "labelEn": "Livershot Knockdown",
+      "category": "reaction",
+      "duration": 2.8,
+      "hasRootMotion": false
+    },
+    {
+      "name": "agony",
+      "labelKo": "고통 호소",
+      "labelEn": "Agony",
+      "category": "reaction",
+      "duration": 3.7,
+      "hasRootMotion": false
+    },
+    {
+      "name": "standing_death",
+      "labelKo": "서서 쓰러짐",
+      "labelEn": "Standing Death",
+      "category": "reaction",
+      "duration": 3.033,
+      "hasRootMotion": true
+    },
+    {
+      "name": "falling_back_death",
+      "labelKo": "뒤로 쓰러짐",
+      "labelEn": "Falling Back Death",
+      "category": "reaction",
+      "duration": 2.6,
+      "hasRootMotion": true
+    },
+    {
+      "name": "falling_forward_death",
+      "labelKo": "앞으로 쓰러짐",
+      "labelEn": "Falling Forward Death",
+      "category": "reaction",
+      "duration": 2.567,
+      "hasRootMotion": true
+    },
+    {
+      "name": "knocked_out",
+      "labelKo": "기절 (KO)",
+      "labelEn": "Knocked Out",
+      "category": "reaction",
+      "duration": 4.933,
+      "hasRootMotion": true
+    },
+    {
+      "name": "knocked_down",
+      "labelKo": "넉다운",
+      "labelEn": "Knocked Down",
+      "category": "reaction",
+      "duration": 2.8,
+      "hasRootMotion": true
+    },
+    {
+      "name": "falling_flat_impact",
+      "labelKo": "바닥 충돌",
+      "labelEn": "Falling Flat Impact",
+      "category": "reaction",
+      "duration": 1.567,
+      "hasRootMotion": false
+    },
+    {
+      "name": "getting_up",
+      "labelKo": "다시 일어서기",
+      "labelEn": "Getting Up",
+      "category": "reaction",
+      "duration": 2.7,
+      "hasRootMotion": false
+    },
+    {
+      "name": "mutant_dying",
+      "labelKo": "극적 최후",
+      "labelEn": "Mutant Dying",
+      "category": "reaction",
+      "duration": 4.6,
+      "hasRootMotion": true
+    }
+  ]
+}
